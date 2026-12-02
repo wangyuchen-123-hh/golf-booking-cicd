@@ -2,6 +2,12 @@
 
 本项目用于《智能软件工程》实验 8：Jenkins 设置 CI/CD 流水线。系统由黄金高尔夫预约系统的 Flask 业务代码、自动化测试和 Jenkins 声明式流水线组成，覆盖登录、场地筛选、预约、冲突校验、会员折扣、预约查询与取消流程。
 
+## GitHub 仓库
+
+<https://github.com/wangyuchen-123-hh/golf-booking-cicd>
+
+`main` 分支的提交会由 Jenkins 每分钟自动轮询，并触发完整的构建、测试和部署健康检查。
+
 ## 技术栈
 
 - Python 3.13
