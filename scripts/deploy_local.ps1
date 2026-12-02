@@ -1,6 +1,7 @@
 param(
     [ValidateRange(1024, 65535)]
-    [int]$Port = 5050
+    [int]$Port = 5050,
+    [switch]$KeepRunning
 )
 
 $ErrorActionPreference = 'Stop'
@@ -56,6 +57,12 @@ while ((Get-Date) -lt $deadline) {
                 throw "Login page returned HTTP $($login.StatusCode)."
             }
             Write-Host "Business entry check passed: /login returned HTTP 200."
+            if (-not $KeepRunning) {
+                Stop-Process -Id $process.Id -Force
+                $process.WaitForExit(5000)
+                Remove-Item -LiteralPath $PidFile -Force -ErrorAction SilentlyContinue
+                Write-Host "Deployment smoke instance stopped after successful verification."
+            }
             exit 0
         }
         $lastError = "Unexpected health response: $($response | ConvertTo-Json -Compress)"
