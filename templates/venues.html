@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}场地预约 · 果岭预约{% endblock %}
+{% block content %}
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">CHECK AVAILABILITY</p>
+        <h1>选择今天的练习场地</h1>
+        <p>按场地类型和关键字筛选，实时确认可预约训练空间。</p>
+    </div>
+    <div class="heading-badge">本地演示数据</div>
+</section>
+
+<form class="filter-bar" method="get" data-testid="venue-filter">
+    <label class="search-field">
+        <span class="sr-only">搜索场地</span>
+        <input id="venue-query" name="q" type="search" value="{{ query }}" placeholder="搜索果岭、打位或区域">
+    </label>
+    <select id="venue-type" name="type" aria-label="场地类型">
+        <option value="">全部类型</option>
+        {% for item in types %}
+        <option value="{{ item }}" {% if selected_type == item %}selected{% endif %}>{{ item }}</option>
+        {% endfor %}
+    </select>
+    <button class="button button-primary" id="venue-search" type="submit">查询场地</button>
+</form>
+
+{% if venues %}
+<div class="venue-grid">
+    {% for venue in venues %}
+    <article class="venue-card" data-venue-id="{{ venue.venue_id }}">
+        <div class="venue-visual venue-visual-{{ loop.index }}">
+            <span class="venue-index">0{{ loop.index }}</span>
+            <span class="venue-type">{{ venue.venue_type }}</span>
+        </div>
+        <div class="venue-body">
+            <div class="venue-title-row">
+                <div>
+                    <p class="muted">{{ venue.area }} · 最多 {{ venue.capacity }} 人</p>
+                    <h2>{{ venue.name }}</h2>
+                </div>
+                <div class="price"><strong>¥{{ venue.hourly_rate }}</strong><span>/小时</span></div>
+            </div>
+            <p class="venue-description">{{ venue.description }}</p>
+            <div class="venue-meta">
+                <span>开放 {{ venue.open_time.strftime('%H:%M') }}-{{ venue.close_time.strftime('%H:%M') }}</span>
+                <a class="text-link" href="{{ url_for('book_venue', venue_id=venue.venue_id) }}">预约此场地 →</a>
+            </div>
+        </div>
+    </article>
+    {% endfor %}
+</div>
+{% else %}
+<section class="empty-state">
+    <h2>没有找到匹配场地</h2>
+    <p>尝试缩短关键字，或切换到“全部类型”。</p>
+    <a class="button button-secondary" href="{{ url_for('venues') }}">清除筛选</a>
+</section>
+{% endif %}
+{% endblock %}
+

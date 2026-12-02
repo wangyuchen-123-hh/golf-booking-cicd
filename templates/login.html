@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}登录 · 果岭预约{% endblock %}
+{% block content %}
+<section class="login-layout">
+    <div class="login-story">
+        <p class="eyebrow">LOCAL TEST SITE</p>
+        <h1>把练习时间<br>留给真正的挥杆</h1>
+        <p class="lead">面向高尔夫练习场的本地预约演示系统。选择场地、确认时段，并用自动化测试验证整个预约闭环。</p>
+        <div class="metric-row">
+            <div><strong>3</strong><span>类训练场地</span></div>
+            <div><strong>10</strong><span>秒完成预约</span></div>
+            <div><strong>2h</strong><span>免费取消窗口</span></div>
+        </div>
+    </div>
+    <div class="login-card">
+        <p class="card-kicker">账户登录</p>
+        <h2>开始预约</h2>
+        <p class="muted">使用下方演示账号进入本地实验系统。</p>
+        <form method="post" class="form-stack" data-testid="login-form">
+            <label>
+                手机号
+                <input id="phone" name="phone" type="text" value="13800001111" autocomplete="username">
+            </label>
+            <label>
+                密码
+                <input id="password" name="password" type="password" value="Golf123" autocomplete="current-password">
+            </label>
+            <button class="button button-primary" id="login-submit" type="submit">登录系统</button>
+        </form>
+        <div class="demo-account">
+            <span>演示账号</span>
+            <code>13800001111 / Golf123</code>
+        </div>
+    </div>
+</section>
+{% endblock %}
+

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block evidence_title %}实验证据{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='evidence.css') }}">
+</head>
+<body>
+    <header class="evidence-header">
+        <div class="evidence-brand"><span>7</span> AI 辅助测试实验证据</div>
+        <div class="evidence-meta">智能软件工程 · 本地实验</div>
+    </header>
+    <main class="evidence-shell">
+        {% block evidence_content %}{% endblock %}
+    </main>
+    <footer class="evidence-footer">高尔夫练习场预约系统 · Flask / pytest / Selenium / Edge</footer>
+</body>
+</html>
+

@@ -1,0 +1,39 @@
+{% extends "evidence_base.html" %}
+{% block evidence_title %}步骤 1：待测模块与功能需求{% endblock %}
+{% block evidence_content %}
+<div class="evidence-lead">
+    <div>
+        <p class="evidence-kicker">MODULE SELECTION</p>
+        <h1>选择“预约业务模块”作为测试对象</h1>
+        <p>预约是高尔夫练习场系统的高频入口，包含时间、价格、容量和状态等清晰业务规则，适合同时开展单元测试与浏览器端到端测试。</p>
+    </div>
+    <span class="evidence-stamp">2 学时实验范围</span>
+</div>
+<div class="evidence-grid-two">
+    <section class="evidence-panel">
+        <h2>模块边界</h2>
+        <div class="flow-row">
+            <span>登录</span><b>→</b><span>筛选场地</span><b>→</b><span>创建预约</span><b>→</b><span>查看/取消</span>
+        </div>
+    </section>
+    <section class="evidence-panel">
+        <h2>验收条件</h2>
+        <ul class="check-list">
+            <li>未来时段、开放时间内、时长合规</li>
+            <li>人数不超过场地容量</li>
+            <li>冲突时段被拒绝，首尾相接允许</li>
+            <li>会员折扣与退款金额准确</li>
+        </ul>
+    </section>
+</div>
+<section class="evidence-panel">
+    <h2>测试层次</h2>
+    <div class="test-pyramid">
+        <div class="pyramid-layer pyramid-e2e"><strong>UI 端到端测试</strong><span>1 条主流程</span></div>
+        <div class="pyramid-layer pyramid-integration"><strong>路由集成测试</strong><span>登录、表单、状态回显</span></div>
+        <div class="pyramid-layer pyramid-unit"><strong>业务单元测试</strong><span>规则、边界、价格、冲突</span></div>
+    </div>
+    <p class="evidence-note">测试金字塔强调多数测试应停留在快速、隔离的单元层；UI 测试只覆盖少量关键用户路径，以降低执行成本并提高稳定性。</p>
+</section>
+{% endblock %}
+

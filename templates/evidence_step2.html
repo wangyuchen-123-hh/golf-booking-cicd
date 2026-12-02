@@ -1,0 +1,41 @@
+{% extends "evidence_base.html" %}
+{% block evidence_title %}步骤 2：AI 测试用例生成与人工筛选{% endblock %}
+{% block evidence_content %}
+<div class="evidence-lead">
+    <div>
+        <p class="evidence-kicker">AI DRAFT → HUMAN REVIEW</p>
+        <h1>先让 AI 扩面，再由人工校准边界</h1>
+        <p>提示词限定输入范围、业务规则和输出格式，要求生成单元测试与 UI 测试候选，并标出优先级。</p>
+    </div>
+    <span class="evidence-stamp">AI 仅生成草稿</span>
+</div>
+<section class="prompt-box">
+    <strong>实验提示词</strong>
+    <p>“这是一个本地 Flask 高尔夫练习场预约系统。业务规则为未来时段、开放时间内、30 分钟粒度、容量限制、同场地不重叠、会员 9 折、开场前至少 2 小时可取消并退款 80%。请分别生成单元测试和 Selenium UI 测试候选，包含正常、边界和异常场景，并说明预期结果。”</p>
+</section>
+<section class="evidence-panel">
+    <h2>AI 候选用例与人工决策</h2>
+    <table class="evidence-table">
+        <thead><tr><th>候选场景</th><th>层次</th><th>人工判断</th><th>处理结果</th></tr></thead>
+        <tbody>
+            <tr><td>会员完成有效预约</td><td>单元</td><td>采用</td><td>校验 9 折和确认状态</td></tr>
+            <tr><td>非会员按原价结算</td><td>单元</td><td>采用</td><td>补成对照用例</td></tr>
+            <tr><td>开始时间等于结束时间</td><td>单元</td><td>修正</td><td>改为更早、相等、过短三类</td></tr>
+            <tr><td>同场地时间冲突</td><td>单元</td><td>采用</td><td>补充完全重叠与部分重叠</td></tr>
+            <tr><td>首尾相接是否冲突</td><td>单元</td><td>人工新增</td><td>验证边界应允许预约</td></tr>
+            <tr><td>已取消记录是否阻塞</td><td>单元</td><td>人工新增</td><td>仅“已确认”参与冲突判断</td></tr>
+            <tr><td>开场前 2 小时取消</td><td>单元</td><td>细化</td><td>增加 1 小时 59 分与恰好 2 小时边界</td></tr>
+            <tr><td>取消后的退款金额</td><td>单元</td><td>采用</td><td>验证 80% 退款与金额精度</td></tr>
+            <tr><td>登录、搜索、预约主流程</td><td>UI</td><td>采用</td><td>合并为一条端到端路径</td></tr>
+            <tr><td>对登录框执行 SQL 注入</td><td>安全</td><td>剔除</td><td>超出本次业务测试范围，且使用内存账号</td></tr>
+            <tr><td>模拟摄像头挥杆分析</td><td>UI</td><td>剔除</td><td>与预约模块无关，避免扩大范围</td></tr>
+            <tr><td>只断言页面“未报错”</td><td>UI</td><td>剔除</td><td>没有可观察业务结果，期望过弱</td></tr>
+        </tbody>
+    </table>
+</section>
+<div class="evidence-grid-two">
+    <section class="evidence-panel"><h2>人工筛选原则</h2><p>可判定、可复现、对风险有区分度。保留会失败的输入，减少重复断言和与模块无关的场景。</p></section>
+    <section class="evidence-panel"><h2>本次结论</h2><p>AI 擅长快速补充常见正常路径，但对“首尾相接”“取消后冲突释放”和精确时间边界容易遗漏，需人工补齐。</p></section>
+</div>
+{% endblock %}
+

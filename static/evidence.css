@@ -1,0 +1,63 @@
+:root {
+    --ink: #16211b;
+    --muted: #657168;
+    --green: #123f2c;
+    --gold: #b7954f;
+    --paper: #f4f1e8;
+    --line: #d7ddd7;
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0; color: var(--ink); background: var(--paper);
+    font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+    line-height: 1.65;
+}
+.evidence-header, .evidence-footer {
+    width: min(1260px, calc(100% - 64px)); margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 0; color: var(--muted); font-size: 12px;
+    border-bottom: 1px solid var(--line);
+}
+.evidence-brand { display: flex; align-items: center; gap: 12px; color: var(--green); font-weight: 700; letter-spacing: .08em; }
+.evidence-brand span {
+    width: 36px; height: 36px; display: grid; place-items: center;
+    border-radius: 50%; background: var(--green); color: #fff; font-family: Georgia, serif;
+}
+.evidence-shell { width: min(1260px, calc(100% - 64px)); margin: 0 auto; padding: 50px 0 42px; }
+.evidence-lead { display: flex; justify-content: space-between; gap: 42px; align-items: flex-start; margin-bottom: 30px; }
+.evidence-lead > div { max-width: 870px; }
+.evidence-kicker { margin: 0 0 12px; color: var(--gold); font-size: 11px; font-weight: 700; letter-spacing: .20em; }
+h1 { margin: 0 0 14px; font-family: "STSong", "SimSun", Georgia, serif; font-size: 42px; font-weight: 600; }
+.evidence-lead p, .evidence-panel p { color: var(--muted); }
+.evidence-stamp { padding: 9px 15px; border: 1px solid #b6c4ba; border-radius: 999px; color: var(--green); font-size: 12px; white-space: nowrap; }
+.evidence-grid-two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 18px; }
+.evidence-panel { padding: 24px 26px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+.evidence-panel h2 { margin: 0 0 16px; color: var(--green); font-family: "STSong", "SimSun", Georgia, serif; font-size: 22px; }
+.flow-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.flow-row span { padding: 9px 12px; border-radius: 7px; background: #e6efe8; color: var(--green); font-size: 12px; font-weight: 700; }
+.flow-row b { color: var(--gold); }
+.check-list, .cross-list { margin: 0; padding: 0; display: grid; gap: 9px; list-style: none; color: var(--muted); font-size: 13px; }
+.check-list li::before { content: "✓"; margin-right: 9px; color: var(--green); font-weight: 700; }
+.cross-list li::before { content: "!"; display: inline-grid; place-items: center; width: 17px; height: 17px; margin-right: 8px; border-radius: 50%; background: #a23b32; color: #fff; font-size: 10px; }
+.test-pyramid { display: grid; gap: 6px; max-width: 760px; margin: 3px auto 20px; text-align: center; }
+.pyramid-layer { margin: 0 auto; padding: 12px 18px; display: flex; justify-content: space-between; color: #fff; }
+.pyramid-layer span { font-size: 11px; opacity: .8; }
+.pyramid-unit { width: 86%; background: #123f2c; }
+.pyramid-integration { width: 64%; background: #496e59; }
+.pyramid-e2e { width: 42%; background: #8f7440; }
+.evidence-note { margin: 0; font-size: 12px; text-align: center; }
+.prompt-box { margin-bottom: 18px; padding: 20px 24px; border-left: 4px solid var(--gold); background: #fffdfa; }
+.prompt-box strong { color: var(--green); }
+.prompt-box p { margin: 8px 0 0; color: #4f5d54; font-size: 13px; }
+.evidence-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.evidence-table th { padding: 11px 12px; color: #fff; background: var(--green); text-align: left; font-weight: 600; }
+.evidence-table td { padding: 10px 12px; border: 1px solid var(--line); color: #445047; vertical-align: top; }
+.evidence-table tbody tr:nth-child(even) td { background: #f7f8f5; }
+.warning-panel { border-top: 3px solid #a23b32; }
+.evidence-footer { padding: 18px 0 30px; border-top: 1px solid var(--line); border-bottom: 0; }
+@media (max-width: 760px) {
+    .evidence-header, .evidence-footer, .evidence-lead { align-items: flex-start; flex-direction: column; gap: 10px; }
+    .evidence-grid-two { grid-template-columns: 1fr; }
+    h1 { font-size: 34px; }
+}
+

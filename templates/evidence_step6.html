@@ -1,0 +1,45 @@
+{% extends "evidence_base.html" %}
+{% block evidence_title %}步骤 6：AI 辅助测试可靠性评估{% endblock %}
+{% block evidence_content %}
+<div class="evidence-lead">
+    <div>
+        <p class="evidence-kicker">RELIABILITY REVIEW</p>
+        <h1>AI 提升用例覆盖面，但不替代业务判断</h1>
+        <p>本次以最终执行结果、人工保留/修正/剔除记录和未覆盖分支为依据评估，而不是以生成数量作为质量结论。</p>
+    </div>
+    <span class="evidence-stamp">基于真实执行</span>
+</div>
+<div class="evidence-grid-two">
+    <section class="evidence-panel">
+        <h2>表现较好的部分</h2>
+        <ul class="check-list">
+            <li>快速列出正常、异常与边界候选</li>
+            <li>能按 pytest 风格生成可运行代码骨架</li>
+            <li>对冲突检测、折扣和取消规则理解准确</li>
+            <li>主动建议同时覆盖单元与 UI 层</li>
+        </ul>
+    </section>
+    <section class="evidence-panel warning-panel">
+        <h2>需要人工补强的部分</h2>
+        <ul class="cross-list">
+            <li>容易遗漏首尾相接、状态变化等组合边界</li>
+            <li>可能写出只验证“未抛异常”的弱断言</li>
+            <li>不知道项目真实选择器和运行环境</li>
+            <li>倾向于增加无关测试，扩大实验范围</li>
+        </ul>
+    </section>
+</div>
+<section class="evidence-panel">
+    <h2>可靠性判断</h2>
+    <table class="evidence-table">
+        <thead><tr><th>维度</th><th>结论</th><th>依据</th></tr></thead>
+        <tbody>
+            <tr><td>语法可用性</td><td>较高</td><td>生成代码可作为起点，但仍需实际运行</td></tr>
+            <tr><td>业务准确性</td><td>中等偏高</td><td>规则明确时较好，隐含规则需人工补充</td></tr>
+            <tr><td>边界完整性</td><td>中等</td><td>需用边界值和状态组合主动补齐</td></tr>
+            <tr><td>UI 稳定性</td><td>较低至中等</td><td>选择器与页面结构必须按真实实现校准</td></tr>
+        </tbody>
+    </table>
+</section>
+{% endblock %}
+

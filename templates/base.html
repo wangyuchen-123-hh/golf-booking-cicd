@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}果岭预约{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="{{ url_for('venues') if current_user else url_for('login') }}">
+            <span class="brand-mark">G</span>
+            <span>
+                <strong>果岭预约</strong>
+                <small>Golf Practice Lab</small>
+            </span>
+        </a>
+        <nav class="main-nav" aria-label="主导航">
+            {% if current_user %}
+            <a href="{{ url_for('venues') }}">场地预约</a>
+            <a href="{{ url_for('reservations') }}">我的预约</a>
+            <span class="user-chip">{{ current_user.name }}{% if current_user.is_member %} · 会员{% endif %}</span>
+            <a class="nav-quiet" href="{{ url_for('logout') }}">退出</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main class="page-shell">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-stack" aria-live="polite">
+                {% for category, message in messages %}
+                    <div class="flash flash-{{ category }}" data-testid="flash-{{ category }}">{{ message }}</div>
+                {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <span>智能软件工程实验 7 · 本地演示系统</span>
+        <span>Flask · pytest · Selenium</span>
+    </footer>
+    {% block scripts %}{% endblock %}
+</body>
+</html>
+

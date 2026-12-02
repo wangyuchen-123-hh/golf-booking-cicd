@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}我的预约 · 果岭预约{% endblock %}
+{% block content %}
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">MY SESSIONS</p>
+        <h1>我的预约</h1>
+        <p>查看已确认与已取消的训练时段，开场前 2 小时以上可取消。</p>
+    </div>
+    <a class="button button-secondary" href="{{ url_for('venues') }}">继续预约</a>
+</section>
+
+{% if records %}
+<div class="reservation-list" data-testid="reservation-list">
+    {% for item in records %}
+    {% set reservation = item.reservation %}
+    <article class="reservation-card" data-reservation-id="{{ reservation.reservation_id }}">
+        <div class="reservation-date">
+            <strong>{{ reservation.booking_date.strftime('%d') }}</strong>
+            <span>{{ reservation.booking_date.strftime('%Y.%m') }}</span>
+        </div>
+        <div class="reservation-main">
+            <div class="reservation-title-row">
+                <div>
+                    <span class="status-pill status-{{ 'confirmed' if reservation.status.value == '已确认' else 'cancelled' }}">{{ reservation.status.value }}</span>
+                    <h2>{{ item.venue.name }}</h2>
+                </div>
+                <strong class="reservation-price">¥{{ reservation.total_price }}</strong>
+            </div>
+            <p>{{ reservation.start_time.strftime('%H:%M') }}-{{ reservation.end_time.strftime('%H:%M') }} · {{ reservation.party_size }} 人 · {{ item.venue.area }}</p>
+            {% if reservation.notes %}<p class="reservation-notes">{{ reservation.notes }}</p>{% endif %}
+            {% if reservation.status.value == '已取消' %}
+            <p class="refund-note">已取消，预计退款 ¥{{ reservation.refund_amount }}</p>
+            {% else %}
+            <form method="post" action="{{ url_for('cancel_reservation', reservation_id=reservation.reservation_id) }}">
+                <button class="text-button cancel-booking" type="submit">取消预约</button>
+            </form>
+            {% endif %}
+        </div>
+    </article>
+    {% endfor %}
+</div>
+{% else %}
+<section class="empty-state">
+    <h2>还没有预约记录</h2>
+    <p>选择一个合适的场地，开始你的下一次练习。</p>
+    <a class="button button-primary" href="{{ url_for('venues') }}">查看场地</a>
+</section>
+{% endif %}
+{% endblock %}
+
