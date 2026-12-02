@@ -11,7 +11,7 @@ pipeline {
     triggers {
         // Poll GitHub once per minute. A production Jenkins can use a GitHub
         // webhook instead when Jenkins has a reachable public HTTPS address.
-        pollSCM('H/1 * * * *')
+        pollSCM('* * * * *')
     }
 
     stages {

@@ -6,7 +6,7 @@ GitHub 提交 → SCM 轮询触发 → Jenkins 检出 → 安装依赖 → 编�
 
 ## Jenkins 触发方式
 
-当前实验 Jenkins 运行在本机，GitHub 无法访问 `127.0.0.1:8080`，因此采用 `pollSCM('H/1 * * * *')` 检测提交。该触发器真实依赖 Git 仓库的最新 commit，不依赖人工点击“立即构建”。若将 Jenkins 暴露到可信 HTTPS 域名，可改用 GitHub Webhook：
+当前实验 Jenkins 运行在本机，GitHub 无法访问 `127.0.0.1:8080`，因此采用 `pollSCM('* * * * *')` 每分钟检测提交。该触发器真实依赖 Git 仓库的最新 commit，不依赖人工点击“立即构建”。若将 Jenkins 暴露到可信 HTTPS 域名，可改用 GitHub Webhook：
 
 1. GitHub 仓库 Settings → Webhooks → Add webhook。
 2. Payload URL 填写 `https://<jenkins-host>/github-webhook/`。
